@@ -27,12 +27,23 @@
   transform-style: preserve-3d;
 }
 
-/* Esconder barra de rolagem */
+/* Esconder barra de rolagem globalmente para sensação de App */
+html, body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+  overscroll-behavior-y: none; /* Previne o efeito "bounce" excessivo em alguns mobiles */
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari e Opera */
+}
+
+/* Utilitário para elementos específicos */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

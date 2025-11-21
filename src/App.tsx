@@ -656,8 +656,8 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-purple-500 selection:text-white">
-      <div className="max-w-md mx-auto min-h-screen flex flex-col p-4 sm:p-6">
+    <div className="min-h-[100dvh] bg-slate-900 text-slate-100 font-sans selection:bg-purple-500 selection:text-white">
+      <div className="max-w-md mx-auto min-h-[100dvh] flex flex-col p-4 sm:p-6">
         
         {/* Header */}
         <header className="mb-6 text-center relative flex justify-center items-center pt-2">
@@ -871,7 +871,8 @@ const App = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 max-h-[320px] overflow-y-auto no-scrollbar">
+                {/* Category Grid - Mobile Fixed to expand */}
+                <div className="grid grid-cols-2 gap-2">
                   {(Object.keys(currentCategories) as CategoryKey[]).map((cat) => {
                     const isLocked = lockedCategories.includes(cat);
                     const isSelected = selectedCategory === cat;
