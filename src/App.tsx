@@ -2,37 +2,210 @@ import React, { useState, useEffect } from 'react';
 import { 
   Users, Eye, EyeOff, Play, RotateCcw, MapPin, HelpCircle, 
   Utensils, PawPrint, Briefcase, Package, Clock, Film, Tv,
-  Gamepad2, Zap, Star, Lock, Infinity, Timer, Volume2, VolumeX, Bell, BellOff, X
+  Gamepad2, Zap, Star, Lock, Infinity, Timer, Volume2, VolumeX, Bell, BellOff, X,
+  Dumbbell, Shuffle, Scroll
 } from 'lucide-react';
 
 // Configuration constants
-type CategoryKey = 'Lugares' | 'Comidas' | 'Animais' | 'Objetos' | 'Profissões' | 'Filmes' | 'Séries' | 'Disney' | 'Heróis' | 'Videogames';
+type CategoryKey = 'Lugares' | 'Comidas' | 'Animais' | 'Objetos' | 'Profissões' | 'Filmes' | 'Séries' | 'Disney' | 'Heróis' | 'Videogames' | 'Esportes' | 'História';
 type Language = 'pt' | 'en';
 
 const CATEGORIES_PT: Record<CategoryKey, string[]> = {
-  'Lugares': ["Floresta", "Restaurante Japonês", "Parque de Diversões", "Praia", "Escola", "Hospital", "Avião", "Submarino", "Estação Espacial", "Supermercado", "Banco", "Cruzeiro", "Circo", "Hotel", "Museu", "Estádio de Futebol", "Delegacia", "Cemitério", "Biblioteca", "Base Militar"],
-  'Comidas': ["Pizza", "Sushi", "Hambúrguer", "Churrasco", "Feijoada", "Lasanha", "Sorvete", "Chocolate", "Pipoca", "Batata Frita", "Salada", "Sopa", "Pão de Queijo", "Açaí", "Bolo de Cenoura", "Torta de Limão", "Pastel", "Coxinha", "Hot Dog", "Taco"],
-  'Animais': ["Leão", "Elefante", "Girafa", "Macaco", "Cachorro", "Gato", "Cavalo", "Tigre", "Tubarão", "Baleia", "Águia", "Papagaio", "Pinguim", "Cobra", "Jacaré", "Urso", "Canguru", "Panda", "Lobo", "Raposa"],
-  'Objetos': ["Celular", "Computador", "Caneta", "Cadeira", "Mesa", "Carro", "Bicicleta", "Livro", "Óculos", "Relógio", "Tênis", "Mochila", "Chave", "Escova de Dentes", "Garfo", "Faca", "Prato", "Copo", "Tesoura", "Guarda-chuva"],
-  'Profissões': ["Médico", "Professor", "Bombeiro", "Policial", "Engenheiro", "Advogado", "Cozinheiro", "Astronauta", "Piloto", "Cantor", "Ator", "Dentista", "Veterinário", "Arquiteto", "Mecânico", "Eletricista", "Padeiro", "Juiz", "Motorista", "Cientista"],
-  'Filmes': ["Titanic", "Avatar", "O Rei Leão", "Vingadores", "Harry Potter", "Star Wars", "Jurassic Park", "O Poderoso Chefão", "Matrix", "Homem-Aranha", "Frozen", "Toy Story", "O Senhor dos Anéis", "Piratas do Caribe", "Batman", "Tubarão", "Forrest Gump", "Shrek", "A Bela e a Fera", "De Volta para o Futuro"],
-  'Séries': ["Breaking Bad", "Game of Thrones", "Stranger Things", "Friends", "The Walking Dead", "Grey's Anatomy", "La Casa de Papel", "Black Mirror", "The Office", "Vikings", "The Crown", "Lost", "The Boys", "Round 6", "Dark", "Peaky Blinders", "House of Cards", "The Mandalorian", "Supernatural", "Prison Break"],
-  'Disney': ["Mickey Mouse", "Elsa", "Simba", "Woody", "Buzz Lightyear", "Cinderela", "Branca de Neve", "Ariel", "Aladdin", "Gênio", "Mulan", "Stitch", "Moana", "Ursinho Pooh", "Sininho", "Capitão Gancho", "Malévola", "Relâmpago McQueen", "Pato Donald", "Pateta"],
-  'Heróis': ["Batman", "Superman", "Homem-Aranha", "Homem de Ferro", "Capitão América", "Thor", "Hulk", "Mulher Maravilha", "Flash", "Aquaman", "Viúva Negra", "Pantera Negra", "Wolverine", "Deadpool", "Doutor Estranho", "Homem-Formiga", "Lanterna Verde", "Robin", "Supergirl", "Jean Grey"],
-  'Videogames': ["Super Mario", "Sonic", "Pikachu", "Link (Zelda)", "Steve (Minecraft)", "Kratos", "Master Chief", "Pac-Man", "Donkey Kong", "Lara Croft", "Crash Bandicoot", "Ryu", "Cloud Strife", "Scorpion", "Sub-Zero", "Kirby", "Mega Man", "Leon Kennedy", "Geralt", "Ellie (TLOU)"]
+  'Lugares': [
+    "Floresta", "Restaurante Japonês", "Parque de Diversões", "Praia", "Escola",
+    "Hospital", "Avião", "Submarino", "Estação Espacial", "Supermercado",
+    "Banco", "Cruzeiro", "Circo", "Hotel", "Museu",
+    "Estádio de Futebol", "Delegacia", "Cemitério", "Biblioteca", "Base Militar",
+    "Cinema", "Zoológico", "Aquário", "Academia", "Padaria",
+    "Fazenda", "Castelo", "Deserto", "Ilha Deserta", "Vulcão"
+  ],
+  'Comidas': [
+    "Pizza", "Sushi", "Hambúrguer", "Churrasco", "Feijoada",
+    "Lasanha", "Sorvete", "Chocolate", "Pipoca", "Batata Frita",
+    "Salada", "Sopa", "Pão de Queijo", "Açaí", "Bolo de Cenoura",
+    "Torta de Limão", "Pastel", "Coxinha", "Hot Dog", "Taco",
+    "Macarrão", "Panqueca", "Omelete", "Estrogonofe", "Brigadeiro",
+    "Croissant", "Donut", "Waffle", "Paella", "Risoto"
+  ],
+  'Animais': [
+    "Leão", "Elefante", "Girafa", "Macaco", "Cachorro",
+    "Gato", "Cavalo", "Tigre", "Tubarão", "Baleia",
+    "Águia", "Papagaio", "Pinguim", "Cobra", "Jacaré",
+    "Urso", "Canguru", "Panda", "Lobo", "Raposa",
+    "Zebra", "Hipopótamo", "Rinoceronte", "Gorila", "Coala",
+    "Avestruz", "Coruja", "Morcego", "Borboleta", "Aranha"
+  ],
+  'Objetos': [
+    "Celular", "Computador", "Caneta", "Cadeira", "Mesa",
+    "Carro", "Bicicleta", "Livro", "Óculos", "Relógio",
+    "Tênis", "Mochila", "Chave", "Escova de Dentes", "Garfo",
+    "Faca", "Prato", "Copo", "Tesoura", "Guarda-chuva",
+    "Espelho", "Lâmpada", "Controle Remoto", "Carteira", "Bolsa",
+    "Chapéu", "Sapato", "Meia", "Luva", "Cachecol"
+  ],
+  'Profissões': [
+    "Médico", "Professor", "Bombeiro", "Policial", "Engenheiro",
+    "Advogado", "Cozinheiro", "Astronauta", "Piloto", "Cantor",
+    "Ator", "Dentista", "Veterinário", "Arquiteto", "Mecânico",
+    "Eletricista", "Padeiro", "Juiz", "Motorista", "Cientista",
+    "Enfermeiro", "Encanador", "Carpinteiro", "Jardineiro", "Pintor",
+    "Artista", "Músico", "Dançarino", "Escritor", "Jornalista"
+  ],
+  'Filmes': [
+    "Titanic", "Avatar", "O Rei Leão", "Vingadores", "Harry Potter",
+    "Star Wars", "Jurassic Park", "O Poderoso Chefão", "Matrix", "Homem-Aranha",
+    "Frozen", "Toy Story", "O Senhor dos Anéis", "Piratas do Caribe", "Batman",
+    "Tubarão", "Forrest Gump", "Shrek", "A Bela e a Fera", "De Volta para o Futuro",
+    "A Origem", "Interestelar", "Gladiador", "Viva: A Vida é uma Festa", "Up: Altas Aventuras",
+    "Wall-E", "Procurando Nemo", "Os Incríveis", "Pantera Negra", "Guardiões da Galáxia"
+  ],
+  'Séries': [
+    "Breaking Bad", "Game of Thrones", "Stranger Things", "Friends", "The Walking Dead",
+    "Grey's Anatomy", "La Casa de Papel", "Black Mirror", "The Office", "Vikings",
+    "The Last of Us", "Wandinha", "The Boys", "Round 6", "House of the Dragon",
+    "Peaky Blinders", "House of Cards", "The Mandalorian", "Supernatural", "Prison Break",
+    "Euphoria", "Succession", "The Witcher", "Ted Lasso", "O Urso",
+    "One Piece (Live Action)", "Fallout", "Bridgerton", "Rick and Morty", "Os Simpsons"
+  ],
+  'Disney': [
+    "Mickey Mouse", "Elsa", "Simba", "Woody", "Buzz Lightyear",
+    "Cinderela", "Branca de Neve", "Ariel", "Aladdin", "Gênio",
+    "Mulan", "Stitch", "Moana", "Ursinho Pooh", "Sininho",
+    "Capitão Gancho", "Malévola", "Relâmpago McQueen", "Pato Donald", "Pateta",
+    "Rapunzel", "Tiana", "Merida", "Aurora", "Pocahontas",
+    "Hércules", "Tarzan", "Fera", "Gaston", "Jafar"
+  ],
+  'Heróis': [
+    "Batman", "Superman", "Homem-Aranha", "Homem de Ferro", "Capitão América",
+    "Thor", "Hulk", "Mulher Maravilha", "Flash", "Aquaman",
+    "Viúva Negra", "Pantera Negra", "Wolverine", "Deadpool", "Doutor Estranho",
+    "Homem-Formiga", "Lanterna Verde", "Robin", "Supergirl", "Jean Grey",
+    "Gavião Arqueiro", "Feiticeira Escarlate", "Visão", "Falcão", "Soldado Invernal",
+    "Senhor das Estrelas", "Gamora", "Groot", "Rocket Raccoon", "Drax"
+  ],
+  'Videogames': [
+    "Super Mario", "Sonic", "Pikachu", "Link (Zelda)", "Steve (Minecraft)",
+    "Kratos", "Master Chief", "Pac-Man", "Donkey Kong", "Lara Croft",
+    "Crash Bandicoot", "Ryu", "Cloud Strife", "Scorpion", "Sub-Zero",
+    "Kirby", "Mega Man", "Leon Kennedy", "Geralt", "Ellie (TLOU)",
+    "Zelda", "Luigi", "Bowser", "Peach", "Toad",
+    "Yoshi", "Wario", "Waluigi", "Mewtwo", "Charizard"
+  ],
+  'Esportes': [
+    "Futebol", "Basquete", "Vôlei", "Tênis", "Natação", 
+    "Atletismo", "Ginástica", "Boxe", "Judo", "Karate", 
+    "Fórmula 1", "Skate", "Surf", "Ciclismo", "Handebol", 
+    "Pelé", "Messi", "Neymar", "Cristiano Ronaldo", "LeBron James",
+    "Rugby", "Golfe", "Críquete", "Badminton", "MMA",
+    "Futsal", "Polo Aquático", "Tênis de Mesa", "Usain Bolt", "Michael Phelps"
+  ],
+  'História': [
+    "Napoleão Bonaparte", "Leonardo da Vinci", "Pedro Álvares Cabral", "Albert Einstein", "Cleópatra",
+    "Mahatma Gandhi", "Nelson Mandela", "Martin Luther King", "Júlio César", "Alexandre o Grande",
+    "Isaac Newton", "Galileu Galilei", "Cristóvão Colombo", "Dom Pedro I", "Tiradentes",
+    "Zumbi dos Palmares", "Joana d'Arc", "Rainha Vitória", "Abraham Lincoln", "Beethoven",
+    "Mozart", "William Shakespeare", "Van Gogh", "Pablo Picasso", "Santos Dumont",
+    "Marie Curie", "Charles Darwin", "Aristóteles", "Platão", "Sócrates"
+  ]
 };
 
 const CATEGORIES_EN: Record<CategoryKey, string[]> = {
-  'Lugares': ["Forest", "Sushi Restaurant", "Amusement Park", "Beach", "School", "Hospital", "Airplane", "Submarine", "Space Station", "Supermarket", "Bank", "Cruise Ship", "Circus", "Hotel", "Museum", "Soccer Stadium", "Police Station", "Cemetery", "Library", "Military Base"],
-  'Comidas': ["Pizza", "Sushi", "Burger", "BBQ", "Bean Stew", "Lasagna", "Ice Cream", "Chocolate", "Popcorn", "French Fries", "Salad", "Soup", "Cheese Bread", "Açaí", "Carrot Cake", "Lime Pie", "Pastry", "Chicken Croquette", "Hot Dog", "Taco"],
-  'Animais': ["Lion", "Elephant", "Giraffe", "Monkey", "Dog", "Cat", "Horse", "Tiger", "Shark", "Whale", "Eagle", "Parrot", "Penguin", "Snake", "Alligator", "Bear", "Kangaroo", "Panda", "Wolf", "Fox"],
-  'Objetos': ["Cellphone", "Computer", "Pen", "Chair", "Table", "Car", "Bicycle", "Book", "Glasses", "Watch", "Sneakers", "Backpack", "Key", "Toothbrush", "Fork", "Knife", "Plate", "Cup", "Scissors", "Umbrella"],
-  'Profissões': ["Doctor", "Teacher", "Firefighter", "Police Officer", "Engineer", "Lawyer", "Chef", "Astronaut", "Pilot", "Singer", "Actor", "Dentist", "Veterinarian", "Architect", "Mechanic", "Electrician", "Baker", "Judge", "Driver", "Scientist"],
-  'Filmes': ["Titanic", "Avatar", "The Lion King", "Avengers", "Harry Potter", "Star Wars", "Jurassic Park", "The Godfather", "The Matrix", "Spider-Man", "Frozen", "Toy Story", "Lord of the Rings", "Pirates of the Caribbean", "Batman", "Jaws", "Forrest Gump", "Shrek", "Beauty and the Beast", "Back to the Future"],
-  'Séries': ["Breaking Bad", "Game of Thrones", "Stranger Things", "Friends", "The Walking Dead", "Grey's Anatomy", "Money Heist", "Black Mirror", "The Office", "Vikings", "The Crown", "Lost", "The Boys", "Squid Game", "Dark", "Peaky Blinders", "House of Cards", "The Mandalorian", "Supernatural", "Prison Break"],
-  'Disney': ["Mickey Mouse", "Elsa", "Simba", "Woody", "Buzz Lightyear", "Cinderella", "Snow White", "Ariel", "Aladdin", "Genie", "Mulan", "Stitch", "Moana", "Winnie the Pooh", "Tinkerbell", "Captain Hook", "Maleficent", "Lightning McQueen", "Donald Duck", "Goofy"],
-  'Heróis': ["Batman", "Superman", "Spider-Man", "Iron Man", "Captain America", "Thor", "Hulk", "Wonder Woman", "Flash", "Aquaman", "Black Widow", "Black Panther", "Wolverine", "Deadpool", "Dr. Strange", "Ant-Man", "Green Lantern", "Robin", "Supergirl", "Jean Grey"],
-  'Videogames': ["Super Mario", "Sonic", "Pikachu", "Link (Zelda)", "Steve (Minecraft)", "Kratos", "Master Chief", "Pac-Man", "Donkey Kong", "Lara Croft", "Crash Bandicoot", "Ryu", "Cloud Strife", "Scorpion", "Sub-Zero", "Kirby", "Mega Man", "Leon Kennedy", "Geralt", "Ellie (TLOU)"]
+  'Lugares': [
+    "Forest", "Sushi Restaurant", "Amusement Park", "Beach", "School",
+    "Hospital", "Airplane", "Submarine", "Space Station", "Supermarket",
+    "Bank", "Cruise Ship", "Circus", "Hotel", "Museum",
+    "Soccer Stadium", "Police Station", "Cemetery", "Library", "Military Base",
+    "Cinema", "Zoo", "Aquarium", "Gym", "Bakery",
+    "Farm", "Castle", "Desert", "Desert Island", "Volcano"
+  ],
+  'Comidas': [
+    "Pizza", "Sushi", "Burger", "BBQ", "Bean Stew",
+    "Lasagna", "Ice Cream", "Chocolate", "Popcorn", "French Fries",
+    "Salad", "Soup", "Cheese Bread", "Açaí", "Carrot Cake",
+    "Lime Pie", "Pastry", "Chicken Croquette", "Hot Dog", "Taco",
+    "Pasta", "Pancake", "Omelet", "Stroganoff", "Truffle",
+    "Croissant", "Donut", "Waffle", "Paella", "Risotto"
+  ],
+  'Animais': [
+    "Lion", "Elephant", "Giraffe", "Monkey", "Dog",
+    "Cat", "Horse", "Tiger", "Shark", "Whale",
+    "Eagle", "Parrot", "Penguin", "Snake", "Alligator",
+    "Bear", "Kangaroo", "Panda", "Wolf", "Fox",
+    "Zebra", "Hippo", "Rhino", "Gorilla", "Koala",
+    "Ostrich", "Owl", "Bat", "Butterfly", "Spider"
+  ],
+  'Objetos': [
+    "Cellphone", "Computer", "Pen", "Chair", "Table",
+    "Car", "Bicycle", "Book", "Glasses", "Watch",
+    "Sneakers", "Backpack", "Key", "Toothbrush", "Fork",
+    "Knife", "Plate", "Cup", "Scissors", "Umbrella",
+    "Mirror", "Lamp", "Remote Control", "Wallet", "Purse",
+    "Hat", "Shoe", "Sock", "Glove", "Scarf"
+  ],
+  'Profissões': [
+    "Doctor", "Teacher", "Firefighter", "Police Officer", "Engineer",
+    "Lawyer", "Chef", "Astronaut", "Pilot", "Singer",
+    "Actor", "Dentist", "Veterinarian", "Architect", "Mechanic",
+    "Electrician", "Baker", "Judge", "Driver", "Scientist",
+    "Nurse", "Plumber", "Carpenter", "Gardener", "Painter",
+    "Artist", "Musician", "Dancer", "Writer", "Journalist"
+  ],
+  'Filmes': [
+    "Titanic", "Avatar", "The Lion King", "Avengers", "Harry Potter",
+    "Star Wars", "Jurassic Park", "The Godfather", "The Matrix", "Spider-Man",
+    "Frozen", "Toy Story", "Lord of the Rings", "Pirates of the Caribbean", "Batman",
+    "Jaws", "Forrest Gump", "Shrek", "Beauty and the Beast", "Back to the Future",
+    "Inception", "Interstellar", "Gladiator", "Coco", "Up",
+    "Wall-E", "Finding Nemo", "The Incredibles", "Black Panther", "Guardians of the Galaxy"
+  ],
+  'Séries': [
+    "Breaking Bad", "Game of Thrones", "Stranger Things", "Friends", "The Walking Dead",
+    "Grey's Anatomy", "Money Heist", "Black Mirror", "The Office", "Vikings",
+    "The Last of Us", "Wednesday", "The Boys", "Squid Game", "House of the Dragon",
+    "Peaky Blinders", "House of Cards", "The Mandalorian", "Supernatural", "Prison Break",
+    "Euphoria", "Succession", "The Witcher", "Ted Lasso", "The Bear",
+    "One Piece (Live Action)", "Fallout", "Bridgerton", "Rick and Morty", "The Simpsons"
+  ],
+  'Disney': [
+    "Mickey Mouse", "Elsa", "Simba", "Woody", "Buzz Lightyear",
+    "Cinderella", "Snow White", "Ariel", "Aladdin", "Genie",
+    "Mulan", "Stitch", "Moana", "Winnie the Pooh", "Tinkerbell",
+    "Captain Hook", "Maleficent", "Lightning McQueen", "Donald Duck", "Goofy",
+    "Rapunzel", "Tiana", "Merida", "Aurora", "Pocahontas",
+    "Hercules", "Tarzan", "Beast", "Gaston", "Jafar"
+  ],
+  'Heróis': [
+    "Batman", "Superman", "Spider-Man", "Iron Man", "Captain America",
+    "Thor", "Hulk", "Wonder Woman", "Flash", "Aquaman",
+    "Black Widow", "Black Panther", "Wolverine", "Deadpool", "Dr. Strange",
+    "Ant-Man", "Green Lantern", "Robin", "Supergirl", "Jean Grey",
+    "Hawkeye", "Scarlet Witch", "Vision", "Falcon", "Winter Soldier",
+    "Star-Lord", "Gamora", "Groot", "Rocket Raccoon", "Drax"
+  ],
+  'Videogames': [
+    "Super Mario", "Sonic", "Pikachu", "Link (Zelda)", "Steve (Minecraft)",
+    "Kratos", "Master Chief", "Pac-Man", "Donkey Kong", "Lara Croft",
+    "Crash Bandicoot", "Ryu", "Cloud Strife", "Scorpion", "Sub-Zero",
+    "Kirby", "Mega Man", "Leon Kennedy", "Geralt", "Ellie (TLOU)",
+    "Zelda", "Luigi", "Bowser", "Peach", "Toad",
+    "Yoshi", "Wario", "Waluigi", "Mewtwo", "Charizard"
+  ],
+  'Esportes': [
+    "Soccer", "Volleyball", "Basketball", "Tennis", "Swimming", 
+    "Athletics", "Gymnastics", "Boxing", "Judo", "Karate", 
+    "Formula 1", "Skateboarding", "Surfing", "Cycling", "Handball", 
+    "Pelé", "Messi", "Neymar", "Cristiano Ronaldo", "LeBron James",
+    "Rugby", "Golf", "Cricket", "Badminton", "MMA",
+    "Futsal", "Water Polo", "Table Tennis", "Usain Bolt", "Michael Phelps"
+  ],
+  'História': [
+    "Napoleon Bonaparte", "Leonardo da Vinci", "Pedro Álvares Cabral", "Albert Einstein", "Cleopatra",
+    "Mahatma Gandhi", "Nelson Mandela", "Martin Luther King", "Julius Caesar", "Alexander the Great",
+    "Isaac Newton", "Galileo Galilei", "Christopher Columbus", "Dom Pedro I", "Tiradentes",
+    "Zumbi dos Palmares", "Joan of Arc", "Queen Victoria", "Abraham Lincoln", "Beethoven",
+    "Mozart", "William Shakespeare", "Van Gogh", "Pablo Picasso", "Santos Dumont",
+    "Marie Curie", "Charles Darwin", "Aristotle", "Plato", "Socrates"
+  ]
 };
 
 const UI_TEXT = {
@@ -64,6 +237,11 @@ const UI_TEXT = {
     locked: "Bloqueado",
     howToPlay: "Como Jogar",
     close: "Fechar",
+    random: "Aleatório",
+    exitConfirmTitle: "Voltar ao Menu?",
+    exitConfirmDesc: "O progresso atual do jogo será perdido.",
+    yes: "Sim",
+    no: "Não",
     instructions: {
       intro: "Um jogador é o Impostor, os outros são Civis. Os Civis sabem a palavra secreta, o Impostor não.",
       mode1Title: "Modo 1: Roda de Amigos",
@@ -82,7 +260,9 @@ const UI_TEXT = {
       'Séries': "Séries",
       'Disney': "Disney",
       'Heróis': "Heróis",
-      'Videogames': "Videogames"
+      'Videogames': "Videogames",
+      'Esportes': "Esportes",
+      'História': "Histórico"
     }
   },
   en: {
@@ -113,6 +293,11 @@ const UI_TEXT = {
     locked: "Locked",
     howToPlay: "How to Play",
     close: "Close",
+    random: "Random",
+    exitConfirmTitle: "Back to Menu?",
+    exitConfirmDesc: "Current game progress will be lost.",
+    yes: "Yes",
+    no: "No",
     instructions: {
       intro: "One player is the Impostor, others are Civilians. Civilians know the secret word, the Impostor does not.",
       mode1Title: "Mode 1: The Circle",
@@ -131,7 +316,9 @@ const UI_TEXT = {
       'Séries': "TV Shows",
       'Disney': "Disney",
       'Heróis': "Heroes",
-      'Videogames': "Videogames"
+      'Videogames': "Videogames",
+      'Esportes': "Sports",
+      'História': "Historical Figures"
     }
   }
 };
@@ -146,16 +333,19 @@ const CATEGORY_ICONS: Record<CategoryKey, React.ReactNode> = {
   'Séries': <Tv />,
   'Disney': <Star />,
   'Heróis': <Zap />,
-  'Videogames': <Gamepad2 />
+  'Videogames': <Gamepad2 />,
+  'Esportes': <Dumbbell />,
+  'História': <Scroll />
 };
 
 // Initial locked categories
-const INITIAL_LOCKED: CategoryKey[] = ['Disney', 'Heróis', 'Videogames'];
+const INITIAL_LOCKED: CategoryKey[] = ['Disney', 'Heróis', 'Videogames', 'Esportes', 'História'];
 
 type GameState = 'setup' | 'revealing' | 'playing';
 
 // --- Sound Manager ---
 const createAudioContext = () => {
+  if (typeof window === 'undefined') return null;
   const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
   return AudioContext ? new AudioContext() : null;
 };
@@ -195,6 +385,7 @@ const playSoundEffect = (type: 'click' | 'pop' | 'success' | 'reveal' | 'alarm' 
         osc.start(now);
         osc.stop(now + 0.1);
         break;
+        
       case 'pop':
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(400, now);
@@ -204,6 +395,7 @@ const playSoundEffect = (type: 'click' | 'pop' | 'success' | 'reveal' | 'alarm' 
         osc.start(now);
         osc.stop(now + 0.1);
         break;
+
       case 'success':
         const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, i) => {
@@ -219,6 +411,7 @@ const playSoundEffect = (type: 'click' | 'pop' | 'success' | 'reveal' | 'alarm' 
           o.stop(now + 0.6 + i * 0.05);
         });
         break;
+
       case 'reveal':
         osc.type = 'sine';
         osc.frequency.setValueAtTime(200, now);
@@ -229,6 +422,7 @@ const playSoundEffect = (type: 'click' | 'pop' | 'success' | 'reveal' | 'alarm' 
         osc.start(now);
         osc.stop(now + 0.4);
         break;
+
       case 'lock':
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(150, now);
@@ -238,8 +432,12 @@ const playSoundEffect = (type: 'click' | 'pop' | 'success' | 'reveal' | 'alarm' 
         osc.start(now);
         osc.stop(now + 0.1);
         break;
+
       case 'alarm':
-        for(let i=0; i<3; i++) {
+        // Loop for approximately 10 seconds
+        // Each beep takes 0.4s (0.2s tone + 0.2s silence)
+        // 25 iterations * 0.4s = 10s
+        for(let i=0; i<25; i++) {
           const o = ctx.createOscillator();
           const g = ctx.createGain();
           o.connect(g);
@@ -263,27 +461,36 @@ const App = () => {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [gameState, setGameState] = useState<GameState>('setup');
   const [showHelp, setShowHelp] = useState(false);
+  const [showExitConfirm, setShowExitConfirm] = useState(false);
   
+  // Setup State
   const [numPlayers, setNumPlayers] = useState(4);
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey>('Lugares');
-  const [selectedTime, setSelectedTime] = useState(4);
+  const [selectedTime, setSelectedTime] = useState(4); // minutes
   
+  // New Setup Features
   const [isTimedMode, setIsTimedMode] = useState(false);
-  const [alarmEnabled, setAlarmEnabled] = useState(true);
+  const [alarmEnabled, setAlarmEnabled] = useState(true); 
   const [lockedCategories, setLockedCategories] = useState<CategoryKey[]>(INITIAL_LOCKED);
   const [unlockClicks, setUnlockClicks] = useState<Record<string, number>>({});
+  const [justUnlocked, setJustUnlocked] = useState<string | null>(null);
 
+  // Game Data State
   const [currentWord, setCurrentWord] = useState('');
   const [impostorIndex, setImpostorIndex] = useState<number | null>(null);
   
+  // Revealing Phase State
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [isRevealed, setIsRevealed] = useState(false);
 
-  const [timeLeft, setTimeLeft] = useState(0);
+  // Playing Phase State (Timer)
+  const [timeLeft, setTimeLeft] = useState(0); // seconds
 
+  // Derived state for current language content
   const t = UI_TEXT[language];
   const currentCategories = language === 'pt' ? CATEGORIES_PT : CATEGORIES_EN;
 
+  // Helper for sounds
   const play = (type: 'click' | 'pop' | 'success' | 'reveal' | 'alarm' | 'lock') => {
     playSoundEffect(type, soundEnabled);
   };
@@ -297,7 +504,8 @@ const App = () => {
             if (alarmEnabled) {
               playSoundEffect('alarm', true);
               if (typeof navigator !== 'undefined' && navigator.vibrate) {
-                navigator.vibrate([500, 200, 500, 200, 500]);
+                // Vibrate for longer
+                navigator.vibrate([500, 200, 500, 200, 500, 200, 500, 200, 500]);
               }
             }
             return 0;
@@ -308,6 +516,14 @@ const App = () => {
     }
     return () => clearInterval(interval);
   }, [gameState, timeLeft, isTimedMode, soundEnabled, alarmEnabled]);
+
+  // Clear unlocked animation state
+  useEffect(() => {
+    if (justUnlocked) {
+      const timer = setTimeout(() => setJustUnlocked(null), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [justUnlocked]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -321,8 +537,10 @@ const App = () => {
       setUnlockClicks(prev => ({ ...prev, [cat]: newClicks }));
       
       if (newClicks >= 3) {
+        // Unlock
         setLockedCategories(prev => prev.filter(c => c !== cat));
         setSelectedCategory(cat);
+        setJustUnlocked(cat);
         play('success');
       } else {
         play('lock');
@@ -333,8 +551,21 @@ const App = () => {
     }
   };
 
+  const handleRandomCategory = () => {
+    play('click');
+    // Filter available categories (not locked)
+    const available = (Object.keys(currentCategories) as CategoryKey[])
+      .filter(k => !lockedCategories.includes(k));
+    
+    if (available.length > 0) {
+      const randomCat = available[Math.floor(Math.random() * available.length)];
+      setSelectedCategory(randomCat);
+    }
+  };
+
   const startGame = () => {
     play('click');
+    
     const categoryWords = currentCategories[selectedCategory];
     const randomWord = categoryWords[Math.floor(Math.random() * categoryWords.length)];
     const randomImpostor = Math.floor(Math.random() * numPlayers);
@@ -368,6 +599,7 @@ const App = () => {
     setImpostorIndex(null);
     setCurrentPlayerIndex(0);
     setIsRevealed(false);
+    setShowExitConfirm(false);
   };
 
   const toggleLanguage = () => {
@@ -386,20 +618,32 @@ const App = () => {
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-purple-500 selection:text-white">
       <div className="max-w-md mx-auto min-h-screen flex flex-col p-4 sm:p-6">
         
+        {/* Header */}
         <header className="mb-6 text-center relative flex justify-center items-center pt-2">
-          <button 
-            onClick={() => setShowHelp(true)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400 hover:text-white hover:bg-slate-800 transition-all active:scale-95"
-            aria-label="Help"
-          >
-            <HelpCircle size={20} />
-          </button>
+          {/* Left Button (Help in Setup, Exit in Game) */}
+          {gameState === 'setup' ? (
+            <button 
+              onClick={() => setShowHelp(true)}
+              className="absolute left-0 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400 hover:text-white hover:bg-slate-800 transition-all active:scale-95"
+              aria-label="Help"
+            >
+              <HelpCircle size={20} />
+            </button>
+          ) : (
+             <button 
+              onClick={() => setShowExitConfirm(true)}
+              className="absolute left-0 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-all active:scale-95"
+              aria-label="Exit"
+            >
+              <RotateCcw size={20} />
+            </button>
+          )}
 
           <div>
-            <h1 className="text-4xl font-black tracking-tighter bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent mb-1">
-              IMPOSTOR
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tighter bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent mb-1">
+              O IMPOSTOR
             </h1>
-            <p className="text-slate-400 text-xs uppercase tracking-widest">{t.subtitle}</p>
+            <p className="text-slate-400 text-[10px] sm:text-xs uppercase tracking-widest">{t.subtitle}</p>
           </div>
 
           <button 
@@ -415,9 +659,37 @@ const App = () => {
           </button>
         </header>
 
+        {/* Exit Confirmation Modal */}
+        {showExitConfirm && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-sm animate-fadeIn">
+            <div className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-sm p-6 shadow-2xl text-center">
+              <div className="w-16 h-16 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300">
+                <RotateCcw size={32} />
+              </div>
+              <h2 className="text-xl font-bold text-white mb-2">{t.exitConfirmTitle}</h2>
+              <p className="text-slate-400 text-sm mb-6">{t.exitConfirmDesc}</p>
+              <div className="flex gap-3">
+                <button 
+                  onClick={() => setShowExitConfirm(false)}
+                  className="flex-1 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold transition-colors"
+                >
+                  {t.no}
+                </button>
+                <button 
+                  onClick={resetGame}
+                  className="flex-1 py-3 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold transition-colors shadow-lg shadow-red-900/20"
+                >
+                  {t.yes}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Help Modal */}
         {showHelp && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-sm animate-fadeIn">
-            <div className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-sm max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-sm max-h-[90vh] overflow-y-auto shadow-2xl no-scrollbar">
               <div className="sticky top-0 bg-slate-800/95 backdrop-blur p-4 border-b border-slate-700 flex justify-between items-center z-10">
                 <h2 className="text-xl font-bold text-purple-400 flex items-center gap-2">
                   <HelpCircle size={20} />
@@ -435,21 +707,17 @@ const App = () => {
                 <p className="text-base font-medium text-white border-l-4 border-purple-500 pl-3">
                   {t.instructions.intro}
                 </p>
-
                 <div className="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
                   <h3 className="text-white font-bold mb-2 text-base">{t.instructions.mode1Title}</h3>
                   <p>{t.instructions.mode1Desc}</p>
                 </div>
-
                 <div className="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
                   <h3 className="text-white font-bold mb-2 text-base">{t.instructions.mode2Title}</h3>
                   <p>{t.instructions.mode2Desc}</p>
                 </div>
-
                 <div className="text-xs text-slate-500 italic text-center">
                   {t.instructions.endGame}
                 </div>
-
                 <button 
                   onClick={() => setShowHelp(false)}
                   className="w-full py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold uppercase tracking-wide transition-colors"
@@ -461,24 +729,39 @@ const App = () => {
           </div>
         )}
 
+        {/* Game Content */}
         <main className="flex-grow flex flex-col justify-center">
           
+          {/* SETUP SCREEN */}
           {gameState === 'setup' && (
             <div className="space-y-6 animate-fadeIn pb-6">
               
+              {/* Category Selection */}
               <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 shadow-xl backdrop-blur-sm">
-                <label className="block text-slate-300 font-bold text-sm uppercase tracking-wide mb-4 flex items-center gap-2">
-                  <MapPin size={16} className="text-purple-400" />
-                  {t.chooseCategory}
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {(Object.keys(CATEGORIES_PT) as CategoryKey[]).map((cat) => {
+                <div className="flex justify-between items-center mb-4">
+                  <label className="block text-slate-300 font-bold text-sm uppercase tracking-wide flex items-center gap-2">
+                    <MapPin size={16} className="text-purple-400" />
+                    {t.chooseCategory}
+                  </label>
+                  <button 
+                    onClick={handleRandomCategory}
+                    className="flex items-center gap-1 text-xs font-bold text-purple-400 hover:text-purple-300 transition-colors uppercase tracking-wider bg-purple-500/10 px-2 py-1 rounded-lg border border-purple-500/30"
+                  >
+                    <Shuffle size={12} />
+                    {t.random}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 max-h-[320px] overflow-y-auto no-scrollbar">
+                  {(Object.keys(currentCategories) as CategoryKey[]).map((cat) => {
                     const isLocked = lockedCategories.includes(cat);
                     return (
                       <button
                         key={cat}
                         onClick={() => handleCategoryClick(cat)}
-                        className={`relative p-3 rounded-xl text-sm font-bold transition-all border flex items-center justify-between gap-2 overflow-hidden ${
+                        className={`relative p-3 rounded-xl text-sm font-bold transition-all border flex items-center justify-between gap-2 overflow-hidden group ${
+                          justUnlocked === cat ? 'animate-unlock z-10' : ''
+                        } ${
                           isLocked
                             ? 'bg-slate-800/50 border-slate-700 text-slate-500 cursor-pointer active:scale-95' 
                             : selectedCategory === cat 
@@ -487,7 +770,7 @@ const App = () => {
                         }`}
                       >
                         <div className={`flex items-center gap-2 truncate flex-1 ${isLocked ? 'opacity-60' : ''}`}>
-                          <span>{CATEGORY_ICONS[cat]}</span>
+                          <span className={selectedCategory === cat ? 'text-white' : 'text-purple-400'}>{CATEGORY_ICONS[cat]}</span>
                           <span className="truncate">{t.categories[cat]}</span>
                         </div>
                         
@@ -505,7 +788,9 @@ const App = () => {
                 </div>
               </div>
 
+              {/* Game Config */}
               <div className="grid grid-cols-1 gap-4">
+                {/* Players */}
                 <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 shadow-xl backdrop-blur-sm">
                   <label className="block text-slate-300 font-bold text-sm uppercase tracking-wide mb-4 flex items-center gap-2">
                     <Users size={16} className="text-purple-400" />
@@ -536,6 +821,7 @@ const App = () => {
                   </div>
                 </div>
 
+                {/* Time Control */}
                 <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 shadow-xl backdrop-blur-sm transition-all duration-300">
                   <div className="flex items-center justify-between mb-4">
                     <label className="block text-slate-300 font-bold text-sm uppercase tracking-wide flex items-center gap-2">
@@ -543,6 +829,7 @@ const App = () => {
                       {t.timeMode}
                     </label>
                     
+                    {/* Toggle Switch */}
                     <button 
                       onClick={() => {
                         setIsTimedMode(!isTimedMode);
@@ -580,6 +867,7 @@ const App = () => {
                     ))}
                   </div>
 
+                  {/* Alarm Toggle */}
                   {isTimedMode && (
                     <div className="mt-4 flex justify-center animate-fadeIn border-t border-slate-700/50 pt-4">
                       <button
@@ -611,6 +899,7 @@ const App = () => {
                 {t.start}
               </button>
 
+              {/* Language Toggle */}
               <div className="flex justify-center items-center mt-4">
                 <button 
                   onClick={toggleLanguage}
@@ -627,6 +916,7 @@ const App = () => {
             </div>
           )}
 
+          {/* REVEALING SCREEN */}
           {gameState === 'revealing' && (
             <div className="space-y-6 animate-fadeIn">
               <div className="text-center mb-4">
@@ -643,6 +933,7 @@ const App = () => {
                   }}
                   className={`cursor-pointer w-full h-96 transition-all duration-500 transform-style-3d rounded-3xl shadow-2xl border-2 relative ${isRevealed ? 'bg-slate-800 border-purple-500 shadow-purple-500/20' : 'bg-gradient-to-br from-slate-800 to-slate-900 border-slate-700 hover:border-purple-500/50'}`}
                 >
+                  {/* Card Content */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
                     
                     {!isRevealed ? (
@@ -713,8 +1004,10 @@ const App = () => {
             </div>
           )}
 
+          {/* PLAYING SCREEN */}
           {gameState === 'playing' && (
             <div className="space-y-6 animate-fadeIn pb-8">
+              {/* Timer Card / Status Card */}
               <div className={`border rounded-2xl p-6 text-center shadow-xl transition-colors duration-500 ${isTimedMode && timeLeft === 0 ? 'bg-red-900/20 border-red-500/50' : 'bg-slate-800/50 border-slate-700'}`}>
                 <div className="flex items-center justify-center gap-2 mb-2 text-slate-400 text-xs uppercase tracking-widest font-bold">
                   {isTimedMode ? <Clock size={14} /> : <Infinity size={14} />}
@@ -742,7 +1035,9 @@ const App = () => {
               <div className="bg-slate-800/30 rounded-2xl p-6 border border-slate-700/50">
                 <div className="flex items-center justify-center gap-2 mb-6">
                   <span className="text-purple-400">{CATEGORY_ICONS[selectedCategory]}</span>
-                  <h3 className="text-lg font-bold text-white uppercase tracking-wide">{t.possible} {t.categories[selectedCategory]}</h3>
+                  <h3 className="text-lg font-bold text-white uppercase tracking-wide">
+                    {t.possible} {t.categories[selectedCategory]}
+                  </h3>
                 </div>
                 
                 <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 text-xs text-slate-400">
